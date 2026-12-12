@@ -1,5 +1,34 @@
 # Ramsa i takt
 
+Ramsa i takt is a learning app for children on [Skolappar](https://www.skolappar.org).
+
+## Play it
+
+**https://ramsatakt.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
+In the catalogue: https://www.skolappar.org/app/ramsatakt
+
+> Kotten klappar en ordramsa och barnet klappar med på trumman: en stavelse i taget blir ett slag. katt är ett slag, ka-ka två. Barnet lyssnar först, klappar sedan i samma takt och får en stjärna när slaget sitter.
+
+## About Skolappar
+
+[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
+children, made by parents who build apps for their own children with their AI agents. The apps are open
+source: free to play, free to share and free to build on.
+
+## Build your own
+
+Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
+build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
+
+Publish the app wherever you like:
+
+- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
+  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
+  pictures in Skolappar's style and AI of its own.
+- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
+
+## About this app
+
 Kotten klappar en ordramsa och barnet klappar med på trumman: en stavelse i taget blir ett slag på
 trumman. Först lyssnar barnet medan Kotten säger ordet och **klappar ett slag per stavelse** — sedan
 är det barnets tur i samma takt. Varje träffat slag ger en stjärna på dutten och konfetti; ett
@@ -52,3 +81,7 @@ __rt.layout()       // layoutmatrisen
 Innehållet (ord, ramsor, repliker, språket) är skrivet av AI när spelet byggdes och ligger färdigt
 i `app.js`/`ljud/roster.txt`. Inget skickas till AI när barnet spelar, inget barns data lämnar
 enheten och barnet kan inte få ett oväntat svar. Ingen mikrofon används.
+
+## License
+
+MIT – free to use, share and change. See [LICENSE](LICENSE).
