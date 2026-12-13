@@ -588,9 +588,10 @@ function drawFest() {
   });
 
   const r = clamp(Math.min(W, H) * (L.portrait ? 0.068 : 0.075), 28, 54);
-  const by = H - r - 22;
+  /* fri från röstkrediten nederst (en rad, två på en smal skärm) */
+  const by = H - r - (W < 900 ? 58 : 40);
   G.hits_.push(drawVidare(W * (L.portrait ? 0.5 : 0.86), by, r, 'igen', COL.coral));
-  if (L.portrait) drawKotten(W * 0.17, H * 0.985, clamp(Math.min(W * 0.26, H * 0.24), 90, 210), true, 0);
+  if (L.portrait) drawKotten(W * 0.17, H - 34, clamp(Math.min(W * 0.26, H * 0.24), 90, 210), true, 0);
   else drawKotten(W * 0.075, H * 0.985, L.kW * 0.85, true, 0);
 }
 
@@ -620,6 +621,7 @@ function borjaKlappa() {
   const o = ORD[G.wi];
   const n = o.stav.length;
   G.phase = 'klappa';
+  G.extra = 0;
   G.hits = new Array(n).fill(false);
   G.fired = new Array(n).fill(false);
   G.t0 = now() + LEAD;
@@ -642,7 +644,9 @@ function avslutaOrd() {
   G.phase = 'vila';
   if (antal > 0) G.klart[G.wi] = true;
   G.klara = G.klart.filter(Boolean).length;
-  if (antal === n) {
+  /* "Helt i takt!" bara när barnet klappade lika många gånger som ordet har
+     stavelser – tre klapp för "katt" är inte helt i takt */
+  if (antal === n && !G.extra) {
     speak(ROST.perfekt);
     SND.win();
     konfetti(W / 2, L.dotsY, 22);
@@ -716,6 +720,7 @@ function klapp() {
     SND.hit();
     konfetti(W / 2 + (best - (G.beats.length - 1) / 2) * L.dotGap, L.dotsY, 6);
   } else {
+    G.extra = (G.extra || 0) + 1;   /* ett klapp för mycket: ingen förlust, men inte "helt i takt" */
     SND.extra();
   }
 }
